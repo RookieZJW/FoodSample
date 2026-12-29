@@ -1,0 +1,20 @@
+# 本地部署默认配置：本地 MySQL 8 + 本地证据图片目录 + 内置温湿度模拟器
+# 数据库连接可通过环境变量覆盖，默认连接本机 MySQL 的 food_sample 库：
+#   MYSQL_HOST / MYSQL_PORT / MYSQL_DB / MYSQL_USER / MYSQL_PASSWORD
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:food_sample}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:food_sample}
+    password: ${MYSQL_PASSWORD:food_sample123}
+  sql:
+    init:
+      # 启动时执行可重复运行的建表脚本（CREATE TABLE IF NOT EXISTS）；
+      # 基础档案种子数据由 InitDemoDataRunner 在检测到空库时自动导入 sql/data.sql
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+app:
+  storage: local
+  simulator:
+    enabled: true
+    interval-ms: 8000

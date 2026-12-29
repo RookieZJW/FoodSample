@@ -1,0 +1,29 @@
+# 构建产物
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# 本地运行数据与上传的留样证据图片
+backend/data/
+logs/
+*.log
+
+# 压缩包与演示文档（Word / PPT / PDF 等不进仓库）
+*.rar
+*.zip
+*.7z
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+
+# IDE / 工具
+.idea/
+.vscode/
+*.iml
+.workbuddy-ai/
+
+# 系统文件
+.DS_Store
+Thumbs.db

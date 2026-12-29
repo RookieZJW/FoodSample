@@ -1,0 +1,37 @@
+server:
+  port: 8080
+spring:
+  profiles:
+    active: local
+  application:
+    name: campus-food-sample
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  quartz:
+    startup-delay: 15s
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+jwt:
+  secret: campus-food-sample-graduation-project-secret-key-2026-please-change-in-production
+  expiration-ms: 86400000
+sample:
+  min-weight-g: 125
+  keep-hours: 48
+  min-temp: 0.0
+  max-temp: 8.0
