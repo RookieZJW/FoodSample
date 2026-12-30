@@ -70,27 +70,27 @@ export function isGlobalRole(roleCode) {
  * - master：餐厅经理只保留「窗口 / 专柜与格位 / 菜品」，不展示餐厅本身、供应商、食材、规则、人员
  */
 export const DESKTOP_MENUS = [
-  { label: '业务总览', items: [{ path: '/dashboard', title: '运行概览' }] },
+  { label: '业务总览', items: [{ path: '/dashboard', title: '运行概览', icon: 'DataAnalysis' }] },
   {
     label: '留样业务',
     items: [
-      { path: '/expectations', title: '应留清单' },
-      { path: '/samples', title: '留样台账' },
-      { path: '/recipes', title: '菜谱管理', roles: ['ADMIN', 'MANAGER'] },
-      { path: '/alerts', title: '告警中心', roles: ['ADMIN', 'MANAGER', 'SAFETY'] }
+      { path: '/expectations', title: '应留清单', icon: 'Tickets' },
+      { path: '/samples', title: '留样台账', icon: 'Notebook' },
+      { path: '/recipes', title: '菜谱管理', icon: 'Memo', roles: ['ADMIN', 'MANAGER'] },
+      { path: '/alerts', title: '告警中心', icon: 'Bell', roles: ['ADMIN', 'MANAGER', 'SAFETY'] }
     ]
   },
   {
     label: '监管与追溯',
     items: [
-      { path: '/telemetry', title: '温控监测' },
-      { path: '/trace', title: '全链追溯' },
-      { path: '/audit', title: '存证审计', roles: ['ADMIN', 'INSPECTOR'] }
+      { path: '/telemetry', title: '温控监测', icon: 'Odometer' },
+      { path: '/trace', title: '全链追溯', icon: 'Connection' },
+      { path: '/audit', title: '存证审计', icon: 'DocumentChecked', roles: ['ADMIN', 'INSPECTOR'] }
     ]
   },
   {
     label: '系统设置',
-    items: [{ path: '/master', title: '基础档案' }]
+    items: [{ path: '/master', title: '基础档案', icon: 'Files' }]
   }
 ]
 

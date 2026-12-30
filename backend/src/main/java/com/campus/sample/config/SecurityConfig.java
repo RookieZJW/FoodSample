@@ -58,6 +58,19 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/telemetry").permitAll()
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().permitAll())
+            // 未登录 / token 过期 / token 无效 → 返回 401，前端据此清理本地登录态并跳回登录页；
+            // 已登录但角色或数据范围不足 → 返回 403（业务层 AccessDeniedException 由全局异常处理器返回）
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((req, res, e) -> {
+                    res.setStatus(401);
+                    res.setContentType("application/json;charset=UTF-8");
+                    res.getWriter().write("{\"code\":401,\"message\":\"未登录或登录已过期，请重新登录\",\"data\":null}");
+                })
+                .accessDeniedHandler((req, res, e) -> {
+                    res.setStatus(403);
+                    res.setContentType("application/json;charset=UTF-8");
+                    res.getWriter().write("{\"code\":403,\"message\":\"无权执行该操作\",\"data\":null}");
+                }))
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

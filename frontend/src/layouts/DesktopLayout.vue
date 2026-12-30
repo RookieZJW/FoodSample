@@ -20,7 +20,8 @@
           <div class="nav-group-title">{{ g.label }}</div>
           <router-link v-for="item in g.items" :key="item.path" :to="item.path"
                        class="nav-item" active-class="active">
-            {{ item.title }}
+            <el-icon class="nav-icon"><component :is="ICONS[item.icon]" /></el-icon>
+            <span class="nav-text">{{ item.title }}</span>
           </router-link>
         </div>
       </aside>
@@ -36,7 +37,13 @@ import { computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { ROLE_MATRIX, canUseDesktop, isGlobalRole, visibleMenus } from '../utils/permissions'
+import {
+  DataAnalysis, Tickets, Notebook, Memo, Bell, Odometer, Connection, DocumentChecked, Files
+} from '@element-plus/icons-vue'
 import http from '../api'
+
+// 菜单图标：按 permissions.js 中的 icon 字段映射
+const ICONS = { DataAnalysis, Tickets, Notebook, Memo, Bell, Odometer, Connection, DocumentChecked, Files }
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -87,14 +94,33 @@ function logout() { auth.logout(); router.push('/login') }
 .perm-desc { color: var(--text-muted); font-size: 12px; }
 .user-name { font-weight: 500; }
 .body-row { flex: 1; display: flex; min-height: 0; }
-.sidebar { width: 208px; flex-shrink: 0; background: var(--bg-surface); border-right: 1px solid var(--border); padding: 16px 0; }
-.nav-group { margin-bottom: 20px; }
-.nav-group-title { font-size: 12px; color: var(--text-muted); padding: 0 20px 8px; }
-.nav-item {
-  display: block; padding: 9px 20px; font-size: 14px; color: var(--text-secondary); border-left: 3px solid transparent;
+/* 侧边导航：分组标题（弱）→ 菜单项（中）→ 当前项（强）三级层次 */
+.sidebar {
+  width: 224px; flex-shrink: 0; background: var(--bg-surface); border-right: 1px solid var(--border);
+  padding: 18px 12px 24px; overflow-y: auto;
 }
-.nav-item:hover { background: var(--bg-subtle); color: var(--text-primary); }
-.nav-item.active { color: var(--brand); background: var(--brand-tint); border-left-color: var(--brand); font-weight: 500; }
+.nav-group + .nav-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.nav-group-title {
+  display: flex; align-items: center; gap: 8px; padding: 0 10px 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #98A2B0;
+}
+.nav-group-title::before {
+  content: ''; width: 3px; height: 10px; border-radius: 1px; background: var(--brand); opacity: .45;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; margin-top: 4px;
+  border-radius: var(--radius); font-size: 14px; color: #4A5564;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-icon { font-size: 16px; color: #97A2B0; transition: color .15s ease; }
+.nav-text { line-height: 1; }
+.nav-item:hover { background: #F3F6FA; color: var(--text-primary); }
+.nav-item:hover .nav-icon { color: var(--brand); }
+.nav-item.active {
+  background: var(--brand); color: #fff; font-weight: 600;
+  box-shadow: 0 2px 6px rgba(31, 78, 121, .22);
+}
+.nav-item.active .nav-icon { color: #fff; }
 .main-content { flex: 1; min-width: 0; padding: 24px; }
 @media (max-width: 768px) {
   .sidebar { display: none; }
